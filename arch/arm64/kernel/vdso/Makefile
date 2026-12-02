@@ -15,6 +15,9 @@ obj-vdso-c := $(addprefix $(obj)/, $(obj-vdso-c))
 obj-vdso   := $(obj-vdso-c) $(obj-vdso-s)
 
 ccflags-y := -shared -fno-common -fno-builtin -fno-stack-protector
+# clang 14 defaults to DWARF5 (.file 0 "..."), which the AOSP binutils 2.27
+# assembler used for the vDSO rejects. Pin DWARF4 for this directory.
+ccflags-y += -gdwarf-4
 ccflags-y += -DDISABLE_BRANCH_PROFILING -ffixed-x18
 ccflags-y += -nostdlib -Wl,-soname=linux-vdso.so.1 \
 		$(call cc-ldoption, -Wl$(comma)--hash-style=sysv)
