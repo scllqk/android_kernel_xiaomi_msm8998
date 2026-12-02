@@ -84,6 +84,10 @@ ifeq ($(cc-name),clang)
 # This is a workaround for https://bugs.llvm.org/show_bug.cgi?id=30792.
 # TODO: revert when this is fixed in LLVM.
 KBUILD_CFLAGS	+= -mno-implicit-float
+# This tree is built with -fno-integrated-as and the AOSP binutils 2.27
+# assembler. clang 14 emits DWARF5 (.file 0 "..."), which 2.27 rejects, so pin
+# DWARF4 for every translation unit that goes through GNU as.
+KBUILD_CFLAGS	+= -gdwarf-4
 else
 KBUILD_CFLAGS	+= -mgeneral-regs-only
 endif
